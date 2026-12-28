@@ -40,9 +40,9 @@ export default function PersistentPlayer() {
       <div
         role="region"
         aria-label="Pemutar siaran radio"
-        className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-perpusnas-blue-dark text-white shadow-[0_-4px_16px_rgba(0,0,0,0.15)]"
+        className="fixed inset-x-0 bottom-4 z-50 px-4 sm:px-6"
       >
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-3 sm:gap-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 rounded-full border border-white/10 bg-perpusnas-blue-dark px-4 text-white shadow-[0_8px_24px_rgba(0,0,0,0.28)] sm:gap-4 sm:px-6">
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-perpusnas-gold text-perpusnas-blue-dark">
               <Radio size={18} aria-hidden="true" />
