@@ -10,7 +10,7 @@ const mediaSosial = [
 
 export default function Footer() {
   return (
-    <footer className="bg-perpusnas-blue-dark text-white">
+    <footer className="bg-perpusnas-blue-dark pb-20 text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
         <div>
           <div className="inline-flex rounded-lg bg-white p-2">
@@ -85,7 +85,7 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <p>© {new Date().getFullYear()} Perpustakaan Nasional RI. Seluruh hak dilindungi.</p>
+          <p>Prototipe karya mahasiswa magang. Belum menjadi situs resmi Perpustakaan Nasional RI.</p>
           <p>Pusat Jasa Informasi Perpustakaan dan Pengelolaan Naskah Nusantara (PUJASINTARA)</p>
         </div>
       </div>
