@@ -67,7 +67,7 @@ function KontenAplikasi() {
           </p>
         )}
         {!diAdmin && <Header />}
-        <main id="konten-utama" className="flex-1 pb-20">
+        <main id="konten-utama" className="flex-1">
           <Suspense
             fallback={
               <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">

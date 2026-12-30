@@ -4,6 +4,7 @@ import AcaraMendatang from '../components/home/AcaraMendatang'
 import ArtikelTerbaru from '../components/home/ArtikelTerbaru'
 import HeroCarousel from '../components/home/HeroCarousel'
 import HeroOnAir from '../components/home/HeroOnAir'
+import MitraKami from '../components/home/MitraKami'
 import OnAirPersonalities from '../components/home/OnAirPersonalities'
 import ProgramUnggulan from '../components/home/ProgramUnggulan'
 import VideoTerbaru from '../components/home/VideoTerbaru'
@@ -16,11 +17,13 @@ const ringkasan = [
     deskripsi: 'Dengarkan radio WBS langsung dari studio tanpa terputus saat menjelajah situs.',
     aksi: 'Lihat jadwal',
     ke: '/jadwal',
-    cardBg: 'bg-gradient-to-br from-[#f0f6fb] via-white to-white border-[#0B3B60]/15 hover:border-[#0B3B60]/35',
-    ikonBg: 'bg-[#0B3B60] text-white shadow-sm shadow-[#0B3B60]/25',
-    badgeBg: 'bg-[#0B3B60]/10 text-[#0B3B60]',
-    watermarkColor: 'text-[#0B3B60]/[0.05]',
-    accentBar: 'bg-[#0B3B60]',
+    cardBg:
+      'bg-gradient-to-br from-[#f0f6fb] via-white to-white border-[#0B3B60]/15 hover:border-[#0B3B60]/35 dark:from-slate-900 dark:via-slate-900 dark:to-slate-900/90 dark:border-slate-800 dark:hover:border-sky-400/40',
+    ikonBg:
+      'bg-[#0B3B60] text-white shadow-sm shadow-[#0B3B60]/25 dark:bg-sky-500/20 dark:text-sky-300 dark:shadow-none',
+    badgeBg: 'bg-[#0B3B60]/10 text-[#0B3B60] dark:bg-sky-400/15 dark:text-sky-300',
+    watermarkColor: 'text-[#0B3B60]/[0.05] dark:text-sky-400/[0.06]',
+    accentBar: 'bg-[#0B3B60] dark:bg-sky-400',
   },
   {
     ikon: Youtube,
@@ -29,11 +32,13 @@ const ringkasan = [
     deskripsi: 'Jelajahi seri resmi dan rekaman pilihan program siaran Widya Bahana Swara.',
     aksi: 'Jelajahi katalog',
     ke: '/program',
-    cardBg: 'bg-gradient-to-br from-[#eef7f7] via-white to-white border-[#0d6268]/15 hover:border-[#0d6268]/35',
-    ikonBg: 'bg-[#0d6268] text-white shadow-sm shadow-[#0d6268]/25',
-    badgeBg: 'bg-[#0d6268]/10 text-[#0d6268]',
-    watermarkColor: 'text-[#0d6268]/[0.05]',
-    accentBar: 'bg-[#0d6268]',
+    cardBg:
+      'bg-gradient-to-br from-[#eef7f7] via-white to-white border-[#0d6268]/15 hover:border-[#0d6268]/35 dark:from-slate-900 dark:via-slate-900 dark:to-slate-900/90 dark:border-slate-800 dark:hover:border-teal-400/40',
+    ikonBg:
+      'bg-[#0d6268] text-white shadow-sm shadow-[#0d6268]/25 dark:bg-teal-500/20 dark:text-teal-300 dark:shadow-none',
+    badgeBg: 'bg-[#0d6268]/10 text-[#0d6268] dark:bg-teal-400/15 dark:text-teal-300',
+    watermarkColor: 'text-[#0d6268]/[0.05] dark:text-teal-400/[0.06]',
+    accentBar: 'bg-[#0d6268] dark:bg-teal-400',
   },
 ]
 
@@ -91,7 +96,7 @@ export default function HomePage() {
                 <div className="flex flex-wrap items-center gap-2.5">
                   <h2
                     style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
-                    className="text-xl font-bold tracking-tight text-[#0B3B60]"
+                    className="text-xl font-bold tracking-tight text-[#0B3B60] dark:text-slate-100"
                   >
                     {judul}
                   </h2>
@@ -100,9 +105,11 @@ export default function HomePage() {
                   </span>
                 </div>
 
-                <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-600">{deskripsi}</p>
+                <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  {deskripsi}
+                </p>
 
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#0B3B60]">
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#0B3B60] dark:text-sky-300">
                   {aksi}
                   <ArrowRight
                     size={14}
@@ -118,10 +125,18 @@ export default function HomePage() {
 
       <div className="mt-12 space-y-12">
         <AcaraMendatang />
-        <OnAirPersonalities />
         <VideoTerbaru />
         <ProgramUnggulan />
         <ArtikelTerbaru />
+
+        <hr className="border-slate-200/80 dark:border-slate-800" />
+
+        {/* Bagian Tim & Mitra */}
+        <div className="space-y-12">
+          <OnAirPersonalities />
+          <hr className="mx-auto w-24 border-slate-200 dark:border-slate-800" />
+          <MitraKami />
+        </div>
       </div>
     </div>
   )

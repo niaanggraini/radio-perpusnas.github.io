@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Layers3, PlayCircle } from 'lucide-react'
+import { ArrowRight, Layers3, PlayCircle } from 'lucide-react'
 import type { SeriKatalog } from '../../services/catalog'
 import { labelKategori } from '../../utils/formatters'
 
@@ -12,9 +12,10 @@ export default function SeriCard({ seri, jumlahEpisode }: Props) {
   return (
     <Link
       to={`/program/${seri.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-xl border border-perpusnas-blue/10 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+      className="group flex h-full flex-col transition-transform duration-300 hover:-translate-y-0.5"
     >
-      <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-perpusnas-blue to-perpusnas-blue-dark">
+      {/* Thumbnail saja yang membulat */}
+      <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-perpusnas-blue via-perpusnas-blue to-sky-700 shadow-sm dark:from-slate-800 dark:via-sky-950 dark:to-sky-900">
         {seri.gambar_url ? (
           <img
             src={seri.gambar_url}
@@ -23,36 +24,59 @@ export default function SeriCard({ seri, jumlahEpisode }: Props) {
             height={270}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-contain transition duration-300"
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-white/70">
-            <Layers3 size={40} aria-hidden="true" />
-          </div>
+          <>
+            <Layers3
+              size={130}
+              aria-hidden="true"
+              className="absolute -bottom-6 -right-6 text-white/10 transition-transform duration-300 group-hover:scale-110"
+            />
+            <div className="relative z-10 px-6 text-center">
+              <p
+                style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
+                className="line-clamp-2 text-lg font-bold tracking-tight text-white drop-shadow-sm"
+              >
+                {seri.nama}
+              </p>
+            </div>
+          </>
         )}
-        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-perpusnas-blue">
+        <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-perpusnas-blue shadow-sm backdrop-blur-sm">
           {labelKategori(seri.kategori)}
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-4">
-        <h3 className="line-clamp-2 text-sm font-bold text-perpusnas-gray-900 group-hover:text-perpusnas-blue">
+      {/* Konten teks langsung di atas latar halaman (tanpa kotak putih) */}
+      <div className="flex flex-1 flex-col px-1 pt-4">
+        <h3
+          style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
+          className="line-clamp-2 text-base font-bold leading-snug text-perpusnas-gray-900 transition-colors group-hover:text-perpusnas-blue dark:text-slate-100 dark:group-hover:text-sky-300"
+        >
           {seri.nama}
         </h3>
-        <p className="mt-2 line-clamp-2 flex-1 text-xs leading-relaxed text-perpusnas-gray-600">
+        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-perpusnas-gray-600 dark:text-slate-400">
           {seri.deskripsi}
         </p>
-        <p className="mt-4 flex items-center gap-2 text-xs font-medium text-perpusnas-blue">
-          <PlayCircle size={15} aria-hidden="true" />
-          {seri.jenis === 'keranjang'
-            ? 'Rekaman lepasan'
-            : jumlahEpisode === undefined
-              ? 'Lihat episode'
-              : `${jumlahEpisode} episode`}
-          <span className="ml-auto opacity-0 transition group-hover:opacity-100" aria-hidden="true">
-            Lihat →
-          </span>
-        </p>
+
+        <div className="mt-auto pt-4">
+          <div className="flex items-center justify-between border-t border-slate-200/80 pt-3 text-xs font-semibold text-perpusnas-blue dark:border-slate-800 dark:text-sky-300">
+            <span className="inline-flex items-center gap-1.5">
+              <PlayCircle size={15} aria-hidden="true" />
+              {seri.jenis === 'keranjang'
+                ? 'Rekaman lepasan'
+                : jumlahEpisode === undefined
+                  ? 'Lihat episode'
+                  : `${jumlahEpisode} episode`}
+            </span>
+            <ArrowRight
+              size={14}
+              aria-hidden="true"
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </div>
+        </div>
       </div>
     </Link>
   )
