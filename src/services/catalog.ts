@@ -181,7 +181,7 @@ export async function ambilPenyiar(): Promise<Penyiar[]> {
   if (!supabase) return []
   const { data, error } = await supabase
     .from('penyiar')
-    .select('id, nama, slug, foto_url, bio, urutan')
+    .select('id, nama, slug, foto_url, bio, peran, urutan')
     .eq('aktif', true)
     .order('urutan', { ascending: true })
     .order('nama', { ascending: true })

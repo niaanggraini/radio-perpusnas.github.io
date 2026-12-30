@@ -124,4 +124,5 @@ Panduan untuk agen/pengembang: **[AGENTS.md](AGENTS.md)** (sumber tunggal aturan
 ## Tim proyek
 
 - **Penyusun & pengembang:** Gusti Ahmad Muttahid Bilhaq — Mahasiswa Magang Teknik Informatika
+- **Kontributor:** Nia
 - **Penanggung jawab:** PUJASINTARA, Perpustakaan Nasional Republik Indonesia

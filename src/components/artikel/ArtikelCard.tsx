@@ -13,7 +13,7 @@ export default function ArtikelCard({ artikel, ke }: Props) {
   const gambar = artikel.gambar_url ?? `${import.meta.env.BASE_URL}placeholder-poster.svg`
 
   return (
-    <article className="group overflow-hidden rounded-2xl border border-perpusnas-blue/10 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <article className="group overflow-hidden rounded-2xl border border-perpusnas-blue/10 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-400/40">
       <Link to={tujuan} className="block focus-visible:outline-none" aria-label={`Baca ${artikel.judul}`}>
         <img
           src={gambar}
@@ -21,23 +21,28 @@ export default function ArtikelCard({ artikel, ke }: Props) {
           width={640}
           height={360}
           loading="lazy"
-          className="h-44 w-full bg-perpusnas-blue-light object-cover"
+          className="h-44 w-full bg-perpusnas-blue-light object-cover dark:bg-slate-800"
         />
         <div className="p-5">
           <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-            <span className="rounded-full bg-perpusnas-blue-light px-3 py-1 text-perpusnas-blue">
+            <span className="rounded-full bg-perpusnas-blue-light px-3 py-1 text-perpusnas-blue dark:bg-sky-400/15 dark:text-sky-300">
               {namaKategoriArtikel(artikel.kategori)}
             </span>
-            <span className="inline-flex items-center gap-1 text-perpusnas-gray-600">
+            <span className="inline-flex items-center gap-1 text-perpusnas-gray-600 dark:text-slate-400">
               <CalendarDays size={12} aria-hidden="true" />
               {formatTanggalArtikel(artikel.diterbitkan_pada)}
             </span>
           </div>
-          <h3 className="mt-3 text-base font-bold leading-snug text-perpusnas-blue group-hover:underline">
+          <h3
+            style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
+            className="mt-3 text-base font-bold leading-snug text-perpusnas-blue group-hover:underline dark:text-slate-100 dark:group-hover:text-sky-300"
+          >
             {artikel.judul}
           </h3>
-          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-perpusnas-gray-600">{artikel.ringkasan}</p>
-          <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-perpusnas-blue">
+          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-perpusnas-gray-600 dark:text-slate-400">
+            {artikel.ringkasan}
+          </p>
+          <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-perpusnas-blue dark:text-sky-300">
             Baca selengkapnya
             <ArrowUpRight size={14} aria-hidden="true" />
           </span>

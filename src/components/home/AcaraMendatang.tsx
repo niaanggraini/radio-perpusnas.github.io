@@ -1,11 +1,23 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, CalendarDays } from 'lucide-react'
+import { ArrowUpRight, Clock, Tv } from 'lucide-react'
 import { ambilAcaraMendatang, type AcaraMendatang } from '../../services/catalog'
 import { formatTanggal, labelKanal } from '../../utils/formatters'
 import { Kosong, Pemuatan } from '../common/StateBox'
 
-const posterBawaan = `${import.meta.env.BASE_URL}placeholder-poster.svg`
+function pecahTanggal(tanggalIso: string) {
+  const bagian = formatTanggal(tanggalIso).split(' ')
+  if (bagian.length >= 3) {
+    return {
+      hari: bagian[0],
+      bulanTahun: `${bagian[1]} ${bagian[2]}`.toUpperCase(),
+    }
+  }
+  return {
+    hari: tanggalIso.slice(8, 10) || '--',
+    bulanTahun: tanggalIso.slice(0, 7),
+  }
+}
 
 export default function AcaraMendatang() {
   const [acara, setAcara] = useState<AcaraMendatang[]>([])
@@ -27,8 +39,16 @@ export default function AcaraMendatang() {
     <section aria-labelledby="judul-acara">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <h2 id="judul-acara" className="text-xl font-bold text-perpusnas-blue sm:text-2xl">Acara Mendatang</h2>
-          <p className="mt-1 text-sm text-perpusnas-gray-600">Program live dan talkshow yang segera disiarkan.</p>
+          <h2
+            id="judul-acara"
+            style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
+            className="text-xl font-bold text-perpusnas-blue dark:text-slate-100 sm:text-2xl"
+          >
+            Acara Mendatang
+          </h2>
+          <p className="mt-1 text-sm text-perpusnas-gray-600 dark:text-slate-400">
+            Program live dan talkshow yang segera disiarkan.
+          </p>
         </div>
       </div>
 
@@ -41,41 +61,62 @@ export default function AcaraMendatang() {
             pesan="Pengumuman acara live akan muncul di sini setelah petugas menerbitkannya."
           />
         ) : (
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {acara.map((item) => (
-              <li key={item.id} className="flex h-full flex-col overflow-hidden rounded-xl border border-perpusnas-blue/10 bg-white shadow-sm">
-                <div className="aspect-video overflow-hidden bg-perpusnas-blue-light">
-                  <img
-                    src={item.gambar_url ?? posterBawaan}
-                    alt=""
-                    width={480}
-                    height={270}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-perpusnas-blue">
-                    <CalendarDays size={14} aria-hidden="true" />
-                    {formatTanggal(item.tanggal)} · {item.jam_mulai.slice(0, 5)} WIB · {labelKanal(item.kanal)}
-                  </div>
-                  <h3 className="mt-3 text-sm font-bold text-perpusnas-gray-900">
-                    <Link to={`/acara/${item.id}`} className="hover:text-perpusnas-blue hover:underline">
-                      {item.judul}
-                    </Link>
-                  </h3>
-                  {item.deskripsi && <p className="mt-2 line-clamp-2 text-xs text-perpusnas-gray-600">{item.deskripsi}</p>}
+          <ul className="grid gap-4 lg:grid-cols-2">
+            {acara.map((item) => {
+              const { hari, bulanTahun } = pecahTanggal(item.tanggal)
+              return (
+                <li key={item.id}>
                   <Link
                     to={`/acara/${item.id}`}
-                    className="mt-4 inline-flex items-center gap-1 self-start text-xs font-semibold text-perpusnas-blue hover:underline"
+                    className="group flex h-full overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-perpusnas-blue/30 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-400/40"
                   >
-                    Lihat detail acara
-                    <ArrowUpRight size={13} aria-hidden="true" />
+                    {/* Blok Tanggal (Kiri) */}
+                    <div className="flex w-24 shrink-0 flex-col items-center justify-center gap-0.5 bg-gradient-to-br from-perpusnas-blue to-sky-700 px-3 py-4 text-center text-white dark:from-sky-900 dark:to-slate-800 sm:w-28">
+                      <span className="text-2xl font-extrabold leading-none tracking-tight sm:text-3xl">
+                        {hari}
+                      </span>
+                      <span className="text-[10px] font-semibold tracking-wider text-white/85 dark:text-sky-200">
+                        {bulanTahun}
+                      </span>
+                    </div>
+
+                    {/* Info & Aksi (Kanan) */}
+                    <div className="flex min-w-0 flex-1 flex-col justify-between gap-3 px-4 py-4 sm:px-5">
+                      <div>
+                        <h3 className="line-clamp-1 text-base font-bold text-perpusnas-gray-900 transition-colors group-hover:text-perpusnas-blue dark:text-slate-100 dark:group-hover:text-sky-300">
+                          {item.judul}
+                        </h3>
+                        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-perpusnas-gray-600 dark:text-slate-400">
+                          <span className="inline-flex items-center gap-1">
+                            <Clock
+                              size={13}
+                              className="text-perpusnas-blue dark:text-sky-400"
+                              aria-hidden="true"
+                            />
+                            {item.jam_mulai.slice(0, 5)} WIB
+                          </span>
+                          <span className="inline-flex items-center gap-1">
+                            <Tv
+                              size={13}
+                              className="text-perpusnas-blue dark:text-sky-400"
+                              aria-hidden="true"
+                            />
+                            {labelKanal(item.kanal)}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-end border-t border-slate-100 pt-2.5 dark:border-slate-800">
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-perpusnas-blue transition-transform duration-200 group-hover:translate-x-0.5 dark:text-sky-300">
+                          Lihat detail
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        </span>
+                      </div>
+                    </div>
                   </Link>
-                </div>
-              </li>
-            ))}
+                </li>
+              )
+            })}
           </ul>
         )}
       </div>
